@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Radio-Bausatz</title> 
+<style> 
+body{font-family:Arial,sans-serif;margin:0;background:#f4f4f9;color:#222} 
+.top-bar{position:sticky;top:0;z-index:1000;background:#1e293b;color:#fff;padding:10px 15px;box-shadow:0 2px 8px rgba(0,0,0,.25)} 
+.top-bar h1{margin:0 0 8px;font-size:1.15rem;text-align:center} 
+.menu-box{max-width:800px;margin:0 auto} 
+select{width:100%;padding:10px;font-size:1rem;border-radius:6px;border:0;background:#334155;color:#fff;font-weight:bold} 
+.container{max-width:800px;margin:0 auto;padding:15px} 
+.kapitel{background:#fff;margin-bottom:25px;padding:15px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.1)} 
+.kapitel.schutz-box{background:#fffbeb;border:2px solid #f59e0b} 
+.kapitel.fertig{background:#ecfdf5;border:2px solid #10b981} 
+.kapitel-kopf{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;gap:10px} 
+.kapitel-kopf h2{margin:0;color:#0f172a;font-size:1.15rem} 
+.check-label{display:flex;align-items:center;gap:6px;background:#e2e8f0;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:bold;cursor:pointer;white-space:nowrap} 
+.kapitel.fertig .check-label{background:#10b981;color:#fff} 
+.schutz-text{font-size:.95rem;line-height:1.5;color:#1e293b} 
+.schutz-titel{font-weight:bold;color:#b45309;margin:14px 0 6px;border-bottom:1px solid #fde68a;padding-bottom:3px} 
+.schutz-punkt{margin-bottom:8px} 
+.warnung{background:#fee2e2;border-left:5px solid #dc2626;color:#991b1b;padding:10px;margin-bottom:15px;font-weight:bold;border-radius:4px} 
+.schritt{margin-bottom:20px;text-align:center} 
+.schritt img{max-width:100%;height:auto;border-radius:8px;border:1px solid #cbd5e1;display:block;margin:0 auto} 
+.schritt p{margin:6px 0 0;font-size:.95rem;color:#475569;font-weight:bold} 
+.nach-oben{display:block;text-align:right;font-size:.85rem;color:#2563eb;text-decoration:none;margin-top:10px} 
+</style> 
+<script> 
+function springeZu(id){if(id==="")return;var z=document.getElementById(id),l=document.querySelector('.top-bar');if(z&&l)window.scrollTo({top:z.getBoundingClientRect().top+window.pageYOffset-l.offsetHeight-12,behavior:'smooth'})} 
+function statusWechseln(id,b){var k=document.getElementById(id),o=document.querySelector('#kapitelWahl option[value="'+id+'"]');if(b.checked){k.classList.add('fertig');localStorage.setItem('radio_'+id,'1');if(o&&o.text.indexOf('✓ ')!==0)o.text='✓ '+o.text}else{k.classList.remove('fertig');localStorage.removeItem('radio_'+id);if(o)o.text=o.text.replace('✓ ','')}} 
+window.onload=function(){var x=document.querySelectorAll('.kap-check');for(var i=0;i<x.length;i++){var id=x[i].getAttribute('data-kap');if(localStorage.getItem('radio_'+id)==='1'){x[i].checked=true;statusWechseln(id,x[i])}}} 
+</script><body id="top"> 
+<div class="top-bar"><h1>Radio-Bausatz: Bauanleitung</h1><div class="menu-box"><select id="kapitelWahl" onchange="springeZu(this.value)"><option value="">-- Bauschritt auswaehlen --</option> 
+<option value="kap1">00 Bausatz</option> 
+<option value="kap2">01 Widerstaende - 1 510 Ohm</option> 
+<option value="kap3">01 Widerstaende - 2 1k Ohm</option> 
+<option value="kap4">01 Widerstaende - 3 10k Ohm</option> 
+<option value="kap5">02 IC Sockel</option> 
+<option value="kap6">03 Kondensatoren - 1 Bipolar 100n</option> 
+<option value="kap7">03 Kondensatoren - 2 Elko 100u</option> 
+<option value="kap8">03 Kondensatoren - 3 Elko 1u</option> 
+<option value="kap9">04 Einstellwiderstand</option> 
+<option value="kap10">05 Transistoren</option> 
+<option value="kap11">06 Siebensegmentanzeige</option> 
+<option value="kap12">07 Klinkenbuchse</option> 
+<option value="kap13">08 Schiebeschalter</option> 
+<option value="kap14">09 USB Stromversorgungsbuchse Lehrerhilfe</option> 
+<option value="kap15">10 Spannungsregler Lehrerarbeit</option> 
+<option value="kap16">11 Radiomodul Lehrerarbeit</option> 
+<option value="kap17">12 Siebensegmenttreiber Lehrerarbeit</option> 
+<option value="kap18">13 Taster</option> 
+<option value="kap19">14 rote LED</option> 
+<option value="kap20">15 Lautsprecher</option> 
+<option value="kap21">16 Batterieanschluss</option> 
+<option value="kap22">17 Test</option> 
+<option value="kap23">18 Lautsprecher und Batteriemontage</option> 
+<option value="kap24">19 Antennenmontage</option> 
+<option value="kap25">20 Gehaeusemontage</option> 
+<option value="kap26">21 Loetstation</option> 
+</select></div></div><div class="container"> 
+<div class="kapitel" id="kap1"><div class="kapitel-kopf"><h2>00 Bausatz</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap1" onchange="statusWechseln('kap1',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="00_Bausatz/0_Bausatz__001.webp" alt="Schritt 1"><p>Bild 1 (0_Bausatz__001.webp)</p></div> 
+<div class="schritt"><img src="00_Bausatz/0_Bausatz__002.webp" alt="Schritt 2"><p>Bild 2 (0_Bausatz__002.webp)</p></div> 
+<div class="schritt"><img src="00_Bausatz/0_Bausatz__003.webp" alt="Schritt 3"><p>Bild 3 (0_Bausatz__003.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap2"><div class="kapitel-kopf"><h2>01 Widerstaende - 1 510 Ohm</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap2" onchange="statusWechseln('kap2',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_01.webp" alt="Schritt 1"><p>Bild 1 (510_Step_01.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_02.webp" alt="Schritt 2"><p>Bild 2 (510_Step_02.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_03.webp" alt="Schritt 3"><p>Bild 3 (510_Step_03.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_04.webp" alt="Schritt 4"><p>Bild 4 (510_Step_04.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_05.webp" alt="Schritt 5"><p>Bild 5 (510_Step_05.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_06.webp" alt="Schritt 6"><p>Bild 6 (510_Step_06.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_07.webp" alt="Schritt 7"><p>Bild 7 (510_Step_07.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_08.webp" alt="Schritt 8"><p>Bild 8 (510_Step_08.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_09.webp" alt="Schritt 9"><p>Bild 9 (510_Step_09.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_10.webp" alt="Schritt 10"><p>Bild 10 (510_Step_10.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_11.webp" alt="Schritt 11"><p>Bild 11 (510_Step_11.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_12.webp" alt="Schritt 12"><p>Bild 12 (510_Step_12.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_13.webp" alt="Schritt 13"><p>Bild 13 (510_Step_13.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_14.webp" alt="Schritt 14"><p>Bild 14 (510_Step_14.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_15.webp" alt="Schritt 15"><p>Bild 15 (510_Step_15.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_16.webp" alt="Schritt 16"><p>Bild 16 (510_Step_16.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_17.webp" alt="Schritt 17"><p>Bild 17 (510_Step_17.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_18.webp" alt="Schritt 18"><p>Bild 18 (510_Step_18.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_19.webp" alt="Schritt 19"><p>Bild 19 (510_Step_19.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_20.webp" alt="Schritt 20"><p>Bild 20 (510_Step_20.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_21.webp" alt="Schritt 21"><p>Bild 21 (510_Step_21.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_22.webp" alt="Schritt 22"><p>Bild 22 (510_Step_22.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_23.webp" alt="Schritt 23"><p>Bild 23 (510_Step_23.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_24.webp" alt="Schritt 24"><p>Bild 24 (510_Step_24.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_25.webp" alt="Schritt 25"><p>Bild 25 (510_Step_25.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_26.webp" alt="Schritt 26"><p>Bild 26 (510_Step_26.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_27.webp" alt="Schritt 27"><p>Bild 27 (510_Step_27.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_28.webp" alt="Schritt 28"><p>Bild 28 (510_Step_28.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_29.webp" alt="Schritt 29"><p>Bild 29 (510_Step_29.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_30.webp" alt="Schritt 30"><p>Bild 30 (510_Step_30.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_31.webp" alt="Schritt 31"><p>Bild 31 (510_Step_31.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_32.webp" alt="Schritt 32"><p>Bild 32 (510_Step_32.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_33.webp" alt="Schritt 33"><p>Bild 33 (510_Step_33.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_34.webp" alt="Schritt 34"><p>Bild 34 (510_Step_34.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_35.webp" alt="Schritt 35"><p>Bild 35 (510_Step_35.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_36.webp" alt="Schritt 36"><p>Bild 36 (510_Step_36.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_37.webp" alt="Schritt 37"><p>Bild 37 (510_Step_37.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_38.webp" alt="Schritt 38"><p>Bild 38 (510_Step_38.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_39.webp" alt="Schritt 39"><p>Bild 39 (510_Step_39.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_40.webp" alt="Schritt 40"><p>Bild 40 (510_Step_40.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_41.webp" alt="Schritt 41"><p>Bild 41 (510_Step_41.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_42.webp" alt="Schritt 42"><p>Bild 42 (510_Step_42.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_43.webp" alt="Schritt 43"><p>Bild 43 (510_Step_43.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_44.webp" alt="Schritt 44"><p>Bild 44 (510_Step_44.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_45.webp" alt="Schritt 45"><p>Bild 45 (510_Step_45.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_46.webp" alt="Schritt 46"><p>Bild 46 (510_Step_46.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_47.webp" alt="Schritt 47"><p>Bild 47 (510_Step_47.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/1_510 Ohm/510_Step_48.webp" alt="Schritt 48"><p>Bild 48 (510_Step_48.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap3"><div class="kapitel-kopf"><h2>01 Widerstaende - 2 1k Ohm</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap3" onchange="statusWechseln('kap3',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__000.webp" alt="Schritt 1"><p>Bild 1 (2_1k Ohm__000.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__001.webp" alt="Schritt 2"><p>Bild 2 (2_1k Ohm__001.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__002.webp" alt="Schritt 3"><p>Bild 3 (2_1k Ohm__002.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__003.webp" alt="Schritt 4"><p>Bild 4 (2_1k Ohm__003.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__004.webp" alt="Schritt 5"><p>Bild 5 (2_1k Ohm__004.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__005.webp" alt="Schritt 6"><p>Bild 6 (2_1k Ohm__005.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__006.webp" alt="Schritt 7"><p>Bild 7 (2_1k Ohm__006.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__007.webp" alt="Schritt 8"><p>Bild 8 (2_1k Ohm__007.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__008.webp" alt="Schritt 9"><p>Bild 9 (2_1k Ohm__008.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__009.webp" alt="Schritt 10"><p>Bild 10 (2_1k Ohm__009.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__010.webp" alt="Schritt 11"><p>Bild 11 (2_1k Ohm__010.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__011.webp" alt="Schritt 12"><p>Bild 12 (2_1k Ohm__011.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__012.webp" alt="Schritt 13"><p>Bild 13 (2_1k Ohm__012.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__013.webp" alt="Schritt 14"><p>Bild 14 (2_1k Ohm__013.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__014.webp" alt="Schritt 15"><p>Bild 15 (2_1k Ohm__014.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__015.webp" alt="Schritt 16"><p>Bild 16 (2_1k Ohm__015.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__016.webp" alt="Schritt 17"><p>Bild 17 (2_1k Ohm__016.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__017.webp" alt="Schritt 18"><p>Bild 18 (2_1k Ohm__017.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__018.webp" alt="Schritt 19"><p>Bild 19 (2_1k Ohm__018.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__019.webp" alt="Schritt 20"><p>Bild 20 (2_1k Ohm__019.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__020.webp" alt="Schritt 21"><p>Bild 21 (2_1k Ohm__020.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/2_1k Ohm/2_1k Ohm__021.webp" alt="Schritt 22"><p>Bild 22 (2_1k Ohm__021.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap4"><div class="kapitel-kopf"><h2>01 Widerstaende - 3 10k Ohm</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap4" onchange="statusWechseln('kap4',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__001.webp" alt="Schritt 1"><p>Bild 1 (3_20k Ohm__001.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__002.webp" alt="Schritt 2"><p>Bild 2 (3_20k Ohm__002.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__003.webp" alt="Schritt 3"><p>Bild 3 (3_20k Ohm__003.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__004.webp" alt="Schritt 4"><p>Bild 4 (3_20k Ohm__004.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__005.webp" alt="Schritt 5"><p>Bild 5 (3_20k Ohm__005.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__006.webp" alt="Schritt 6"><p>Bild 6 (3_20k Ohm__006.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__007.webp" alt="Schritt 7"><p>Bild 7 (3_20k Ohm__007.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__008.webp" alt="Schritt 8"><p>Bild 8 (3_20k Ohm__008.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__009.webp" alt="Schritt 9"><p>Bild 9 (3_20k Ohm__009.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__010.webp" alt="Schritt 10"><p>Bild 10 (3_20k Ohm__010.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__011.webp" alt="Schritt 11"><p>Bild 11 (3_20k Ohm__011.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__012.webp" alt="Schritt 12"><p>Bild 12 (3_20k Ohm__012.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__013.webp" alt="Schritt 13"><p>Bild 13 (3_20k Ohm__013.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__014.webp" alt="Schritt 14"><p>Bild 14 (3_20k Ohm__014.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__015.webp" alt="Schritt 15"><p>Bild 15 (3_20k Ohm__015.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__016.webp" alt="Schritt 16"><p>Bild 16 (3_20k Ohm__016.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__017.webp" alt="Schritt 17"><p>Bild 17 (3_20k Ohm__017.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__018.webp" alt="Schritt 18"><p>Bild 18 (3_20k Ohm__018.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__019.webp" alt="Schritt 19"><p>Bild 19 (3_20k Ohm__019.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__020.webp" alt="Schritt 20"><p>Bild 20 (3_20k Ohm__020.webp)</p></div> 
+<div class="schritt"><img src="01_Widerstaende/3_10k Ohm/3_20k Ohm__021.webp" alt="Schritt 21"><p>Bild 21 (3_20k Ohm__021.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap5"><div class="kapitel-kopf"><h2>02 IC Sockel</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap5" onchange="statusWechseln('kap5',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__001.webp" alt="Schritt 1"><p>Bild 1 (2_IC_Sockel__001.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__002.webp" alt="Schritt 2"><p>Bild 2 (2_IC_Sockel__002.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__003.webp" alt="Schritt 3"><p>Bild 3 (2_IC_Sockel__003.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__004.webp" alt="Schritt 4"><p>Bild 4 (2_IC_Sockel__004.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__005.webp" alt="Schritt 5"><p>Bild 5 (2_IC_Sockel__005.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__006.webp" alt="Schritt 6"><p>Bild 6 (2_IC_Sockel__006.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__007.webp" alt="Schritt 7"><p>Bild 7 (2_IC_Sockel__007.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__008.webp" alt="Schritt 8"><p>Bild 8 (2_IC_Sockel__008.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__009.webp" alt="Schritt 9"><p>Bild 9 (2_IC_Sockel__009.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__010.webp" alt="Schritt 10"><p>Bild 10 (2_IC_Sockel__010.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__011.webp" alt="Schritt 11"><p>Bild 11 (2_IC_Sockel__011.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__012.webp" alt="Schritt 12"><p>Bild 12 (2_IC_Sockel__012.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__013.webp" alt="Schritt 13"><p>Bild 13 (2_IC_Sockel__013.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__014.webp" alt="Schritt 14"><p>Bild 14 (2_IC_Sockel__014.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__015.webp" alt="Schritt 15"><p>Bild 15 (2_IC_Sockel__015.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__016.webp" alt="Schritt 16"><p>Bild 16 (2_IC_Sockel__016.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__017.webp" alt="Schritt 17"><p>Bild 17 (2_IC_Sockel__017.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__018.webp" alt="Schritt 18"><p>Bild 18 (2_IC_Sockel__018.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__019.webp" alt="Schritt 19"><p>Bild 19 (2_IC_Sockel__019.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__020.webp" alt="Schritt 20"><p>Bild 20 (2_IC_Sockel__020.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__021.webp" alt="Schritt 21"><p>Bild 21 (2_IC_Sockel__021.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__022.webp" alt="Schritt 22"><p>Bild 22 (2_IC_Sockel__022.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__023.webp" alt="Schritt 23"><p>Bild 23 (2_IC_Sockel__023.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__024.webp" alt="Schritt 24"><p>Bild 24 (2_IC_Sockel__024.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__025.webp" alt="Schritt 25"><p>Bild 25 (2_IC_Sockel__025.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__026.webp" alt="Schritt 26"><p>Bild 26 (2_IC_Sockel__026.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__027.webp" alt="Schritt 27"><p>Bild 27 (2_IC_Sockel__027.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__028.webp" alt="Schritt 28"><p>Bild 28 (2_IC_Sockel__028.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__029.webp" alt="Schritt 29"><p>Bild 29 (2_IC_Sockel__029.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__030.webp" alt="Schritt 30"><p>Bild 30 (2_IC_Sockel__030.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__031.webp" alt="Schritt 31"><p>Bild 31 (2_IC_Sockel__031.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__032.webp" alt="Schritt 32"><p>Bild 32 (2_IC_Sockel__032.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__033.webp" alt="Schritt 33"><p>Bild 33 (2_IC_Sockel__033.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__034.webp" alt="Schritt 34"><p>Bild 34 (2_IC_Sockel__034.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__035.webp" alt="Schritt 35"><p>Bild 35 (2_IC_Sockel__035.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__036.webp" alt="Schritt 36"><p>Bild 36 (2_IC_Sockel__036.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__037.webp" alt="Schritt 37"><p>Bild 37 (2_IC_Sockel__037.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__038.webp" alt="Schritt 38"><p>Bild 38 (2_IC_Sockel__038.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__039.webp" alt="Schritt 39"><p>Bild 39 (2_IC_Sockel__039.webp)</p></div> 
+<div class="schritt"><img src="02_IC_Sockel/2_IC_Sockel__040.webp" alt="Schritt 40"><p>Bild 40 (2_IC_Sockel__040.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap6"><div class="kapitel-kopf"><h2>03 Kondensatoren - 1 Bipolar 100n</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap6" onchange="statusWechseln('kap6',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__001.webp" alt="Schritt 1"><p>Bild 1 (1_Bipolar_100n__001.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__002.webp" alt="Schritt 2"><p>Bild 2 (1_Bipolar_100n__002.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__003.webp" alt="Schritt 3"><p>Bild 3 (1_Bipolar_100n__003.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__004.webp" alt="Schritt 4"><p>Bild 4 (1_Bipolar_100n__004.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__005.webp" alt="Schritt 5"><p>Bild 5 (1_Bipolar_100n__005.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__006.webp" alt="Schritt 6"><p>Bild 6 (1_Bipolar_100n__006.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__007.webp" alt="Schritt 7"><p>Bild 7 (1_Bipolar_100n__007.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__008.webp" alt="Schritt 8"><p>Bild 8 (1_Bipolar_100n__008.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__009.webp" alt="Schritt 9"><p>Bild 9 (1_Bipolar_100n__009.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__010.webp" alt="Schritt 10"><p>Bild 10 (1_Bipolar_100n__010.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__011.webp" alt="Schritt 11"><p>Bild 11 (1_Bipolar_100n__011.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__012.webp" alt="Schritt 12"><p>Bild 12 (1_Bipolar_100n__012.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__013.webp" alt="Schritt 13"><p>Bild 13 (1_Bipolar_100n__013.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__014.webp" alt="Schritt 14"><p>Bild 14 (1_Bipolar_100n__014.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__015.webp" alt="Schritt 15"><p>Bild 15 (1_Bipolar_100n__015.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/1_Bipolar_100n/1_Bipolar_100n__016.webp" alt="Schritt 16"><p>Bild 16 (1_Bipolar_100n__016.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap7"><div class="kapitel-kopf"><h2>03 Kondensatoren - 2 Elko 100u</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap7" onchange="statusWechseln('kap7',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__001.webp" alt="Schritt 1"><p>Bild 1 (2_Elko_100u__001.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__002.webp" alt="Schritt 2"><p>Bild 2 (2_Elko_100u__002.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__003.webp" alt="Schritt 3"><p>Bild 3 (2_Elko_100u__003.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__004.webp" alt="Schritt 4"><p>Bild 4 (2_Elko_100u__004.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__005.webp" alt="Schritt 5"><p>Bild 5 (2_Elko_100u__005.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__006.webp" alt="Schritt 6"><p>Bild 6 (2_Elko_100u__006.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__007.webp" alt="Schritt 7"><p>Bild 7 (2_Elko_100u__007.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__008.webp" alt="Schritt 8"><p>Bild 8 (2_Elko_100u__008.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__009.webp" alt="Schritt 9"><p>Bild 9 (2_Elko_100u__009.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__010.webp" alt="Schritt 10"><p>Bild 10 (2_Elko_100u__010.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__011.webp" alt="Schritt 11"><p>Bild 11 (2_Elko_100u__011.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__012.webp" alt="Schritt 12"><p>Bild 12 (2_Elko_100u__012.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__013.webp" alt="Schritt 13"><p>Bild 13 (2_Elko_100u__013.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__014.webp" alt="Schritt 14"><p>Bild 14 (2_Elko_100u__014.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__015.webp" alt="Schritt 15"><p>Bild 15 (2_Elko_100u__015.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__016.webp" alt="Schritt 16"><p>Bild 16 (2_Elko_100u__016.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__017.webp" alt="Schritt 17"><p>Bild 17 (2_Elko_100u__017.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__018.webp" alt="Schritt 18"><p>Bild 18 (2_Elko_100u__018.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__019.webp" alt="Schritt 19"><p>Bild 19 (2_Elko_100u__019.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__020.webp" alt="Schritt 20"><p>Bild 20 (2_Elko_100u__020.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__021.webp" alt="Schritt 21"><p>Bild 21 (2_Elko_100u__021.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__022.webp" alt="Schritt 22"><p>Bild 22 (2_Elko_100u__022.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__023.webp" alt="Schritt 23"><p>Bild 23 (2_Elko_100u__023.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/2_Elko_100u/2_Elko_100u__024.webp" alt="Schritt 24"><p>Bild 24 (2_Elko_100u__024.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap8"><div class="kapitel-kopf"><h2>03 Kondensatoren - 3 Elko 1u</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap8" onchange="statusWechseln('kap8',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="03_Kondensatoren/3_Elko_1u/3_Elko_1u__001.webp" alt="Schritt 1"><p>Bild 1 (3_Elko_1u__001.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/3_Elko_1u/3_Elko_1u__002.webp" alt="Schritt 2"><p>Bild 2 (3_Elko_1u__002.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/3_Elko_1u/3_Elko_1u__003.webp" alt="Schritt 3"><p>Bild 3 (3_Elko_1u__003.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/3_Elko_1u/3_Elko_1u__004.webp" alt="Schritt 4"><p>Bild 4 (3_Elko_1u__004.webp)</p></div> 
+<div class="schritt"><img src="03_Kondensatoren/3_Elko_1u/3_Elko_1u__005.webp" alt="Schritt 5"><p>Bild 5 (3_Elko_1u__005.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap9"><div class="kapitel-kopf"><h2>04 Einstellwiderstand</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap9" onchange="statusWechseln('kap9',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="04_Einstellwiderstand/4_Einstellwiderstand__001.webp" alt="Schritt 1"><p>Bild 1 (4_Einstellwiderstand__001.webp)</p></div> 
+<div class="schritt"><img src="04_Einstellwiderstand/4_Einstellwiderstand__002.webp" alt="Schritt 2"><p>Bild 2 (4_Einstellwiderstand__002.webp)</p></div> 
+<div class="schritt"><img src="04_Einstellwiderstand/4_Einstellwiderstand__003.webp" alt="Schritt 3"><p>Bild 3 (4_Einstellwiderstand__003.webp)</p></div> 
+<div class="schritt"><img src="04_Einstellwiderstand/4_Einstellwiderstand__004.webp" alt="Schritt 4"><p>Bild 4 (4_Einstellwiderstand__004.webp)</p></div> 
+<div class="schritt"><img src="04_Einstellwiderstand/4_Einstellwiderstand__005.webp" alt="Schritt 5"><p>Bild 5 (4_Einstellwiderstand__005.webp)</p></div> 
+<div class="schritt"><img src="04_Einstellwiderstand/4_Einstellwiderstand__006.webp" alt="Schritt 6"><p>Bild 6 (4_Einstellwiderstand__006.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap10"><div class="kapitel-kopf"><h2>05 Transistoren</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap10" onchange="statusWechseln('kap10',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__001.webp" alt="Schritt 1"><p>Bild 1 (5_Transistoren__001.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__002.webp" alt="Schritt 2"><p>Bild 2 (5_Transistoren__002.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__003.webp" alt="Schritt 3"><p>Bild 3 (5_Transistoren__003.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__004.webp" alt="Schritt 4"><p>Bild 4 (5_Transistoren__004.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__005.webp" alt="Schritt 5"><p>Bild 5 (5_Transistoren__005.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__006.webp" alt="Schritt 6"><p>Bild 6 (5_Transistoren__006.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__007.webp" alt="Schritt 7"><p>Bild 7 (5_Transistoren__007.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__008.webp" alt="Schritt 8"><p>Bild 8 (5_Transistoren__008.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__009.webp" alt="Schritt 9"><p>Bild 9 (5_Transistoren__009.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__010.webp" alt="Schritt 10"><p>Bild 10 (5_Transistoren__010.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__011.webp" alt="Schritt 11"><p>Bild 11 (5_Transistoren__011.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__012.webp" alt="Schritt 12"><p>Bild 12 (5_Transistoren__012.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__013.webp" alt="Schritt 13"><p>Bild 13 (5_Transistoren__013.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__014.webp" alt="Schritt 14"><p>Bild 14 (5_Transistoren__014.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__015.webp" alt="Schritt 15"><p>Bild 15 (5_Transistoren__015.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__016.webp" alt="Schritt 16"><p>Bild 16 (5_Transistoren__016.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__017.webp" alt="Schritt 17"><p>Bild 17 (5_Transistoren__017.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__018.webp" alt="Schritt 18"><p>Bild 18 (5_Transistoren__018.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__019.webp" alt="Schritt 19"><p>Bild 19 (5_Transistoren__019.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__020.webp" alt="Schritt 20"><p>Bild 20 (5_Transistoren__020.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__021.webp" alt="Schritt 21"><p>Bild 21 (5_Transistoren__021.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__022.webp" alt="Schritt 22"><p>Bild 22 (5_Transistoren__022.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__023.webp" alt="Schritt 23"><p>Bild 23 (5_Transistoren__023.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__024.webp" alt="Schritt 24"><p>Bild 24 (5_Transistoren__024.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__025.webp" alt="Schritt 25"><p>Bild 25 (5_Transistoren__025.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__026.webp" alt="Schritt 26"><p>Bild 26 (5_Transistoren__026.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__027.webp" alt="Schritt 27"><p>Bild 27 (5_Transistoren__027.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__028.webp" alt="Schritt 28"><p>Bild 28 (5_Transistoren__028.webp)</p></div> 
+<div class="schritt"><img src="05_Transistoren/5_Transistoren__029.webp" alt="Schritt 29"><p>Bild 29 (5_Transistoren__029.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap11"><div class="kapitel-kopf"><h2>06 Siebensegmentanzeige</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap11" onchange="statusWechseln('kap11',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__001.webp" alt="Schritt 1"><p>Bild 1 (6_Siebensegmentanzeige__001.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__002.webp" alt="Schritt 2"><p>Bild 2 (6_Siebensegmentanzeige__002.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__003.webp" alt="Schritt 3"><p>Bild 3 (6_Siebensegmentanzeige__003.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__004.webp" alt="Schritt 4"><p>Bild 4 (6_Siebensegmentanzeige__004.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__005.webp" alt="Schritt 5"><p>Bild 5 (6_Siebensegmentanzeige__005.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__006.webp" alt="Schritt 6"><p>Bild 6 (6_Siebensegmentanzeige__006.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__007.webp" alt="Schritt 7"><p>Bild 7 (6_Siebensegmentanzeige__007.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__008.webp" alt="Schritt 8"><p>Bild 8 (6_Siebensegmentanzeige__008.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__009.webp" alt="Schritt 9"><p>Bild 9 (6_Siebensegmentanzeige__009.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__010.webp" alt="Schritt 10"><p>Bild 10 (6_Siebensegmentanzeige__010.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__011.webp" alt="Schritt 11"><p>Bild 11 (6_Siebensegmentanzeige__011.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__012.webp" alt="Schritt 12"><p>Bild 12 (6_Siebensegmentanzeige__012.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__013.webp" alt="Schritt 13"><p>Bild 13 (6_Siebensegmentanzeige__013.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__014.webp" alt="Schritt 14"><p>Bild 14 (6_Siebensegmentanzeige__014.webp)</p></div> 
+<div class="schritt"><img src="06_Siebensegmentanzeige/6_Siebensegmentanzeige__015.webp" alt="Schritt 15"><p>Bild 15 (6_Siebensegmentanzeige__015.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap12"><div class="kapitel-kopf"><h2>07 Klinkenbuchse</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap12" onchange="statusWechseln('kap12',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__001.webp" alt="Schritt 1"><p>Bild 1 (7_Klinkenbuchse__001.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__002.webp" alt="Schritt 2"><p>Bild 2 (7_Klinkenbuchse__002.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__003.webp" alt="Schritt 3"><p>Bild 3 (7_Klinkenbuchse__003.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__004.webp" alt="Schritt 4"><p>Bild 4 (7_Klinkenbuchse__004.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__005.webp" alt="Schritt 5"><p>Bild 5 (7_Klinkenbuchse__005.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__006.webp" alt="Schritt 6"><p>Bild 6 (7_Klinkenbuchse__006.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__007.webp" alt="Schritt 7"><p>Bild 7 (7_Klinkenbuchse__007.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__008.webp" alt="Schritt 8"><p>Bild 8 (7_Klinkenbuchse__008.webp)</p></div> 
+<div class="schritt"><img src="07_Klinkenbuchse/7_Klinkenbuchse__009.webp" alt="Schritt 9"><p>Bild 9 (7_Klinkenbuchse__009.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap13"><div class="kapitel-kopf"><h2>08 Schiebeschalter</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap13" onchange="statusWechseln('kap13',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__001.webp" alt="Schritt 1"><p>Bild 1 (8_Schiebeschalter__001.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__002.webp" alt="Schritt 2"><p>Bild 2 (8_Schiebeschalter__002.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__003.webp" alt="Schritt 3"><p>Bild 3 (8_Schiebeschalter__003.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__004.webp" alt="Schritt 4"><p>Bild 4 (8_Schiebeschalter__004.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__005.webp" alt="Schritt 5"><p>Bild 5 (8_Schiebeschalter__005.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__006.webp" alt="Schritt 6"><p>Bild 6 (8_Schiebeschalter__006.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__007.webp" alt="Schritt 7"><p>Bild 7 (8_Schiebeschalter__007.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__008.webp" alt="Schritt 8"><p>Bild 8 (8_Schiebeschalter__008.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__009.webp" alt="Schritt 9"><p>Bild 9 (8_Schiebeschalter__009.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__010.webp" alt="Schritt 10"><p>Bild 10 (8_Schiebeschalter__010.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__011.webp" alt="Schritt 11"><p>Bild 11 (8_Schiebeschalter__011.webp)</p></div> 
+<div class="schritt"><img src="08_Schiebeschalter/8_Schiebeschalter__012.webp" alt="Schritt 12"><p>Bild 12 (8_Schiebeschalter__012.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap14"><div class="kapitel-kopf"><h2>09 USB Stromversorgungsbuchse Lehrerhilfe</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap14" onchange="statusWechseln('kap14',this)"> Erledigt</label></div> 
+<div class="warnung">STOPP: Dieser Schritt erfordert Lehrerhilfe / Lehrerarbeit Bitte melde dich.</div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__001.webp" alt="Schritt 1"><p>Bild 1 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__001.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__002.webp" alt="Schritt 2"><p>Bild 2 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__002.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__003.webp" alt="Schritt 3"><p>Bild 3 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__003.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__004.webp" alt="Schritt 4"><p>Bild 4 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__004.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__005.webp" alt="Schritt 5"><p>Bild 5 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__005.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__006.webp" alt="Schritt 6"><p>Bild 6 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__006.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__007.webp" alt="Schritt 7"><p>Bild 7 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__007.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__008.webp" alt="Schritt 8"><p>Bild 8 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__008.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__009.webp" alt="Schritt 9"><p>Bild 9 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__009.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__010.webp" alt="Schritt 10"><p>Bild 10 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__010.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__011.webp" alt="Schritt 11"><p>Bild 11 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__011.webp)</p></div> 
+<div class="schritt"><img src="09_USB_Stromversorgungsbuchse_Lehrerhilfe/9_USB_Stromversorgungsbuchse_Lehrerhilfe__012.webp" alt="Schritt 12"><p>Bild 12 (9_USB_Stromversorgungsbuchse_Lehrerhilfe__012.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap15"><div class="kapitel-kopf"><h2>10 Spannungsregler Lehrerarbeit</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap15" onchange="statusWechseln('kap15',this)"> Erledigt</label></div> 
+<div class="warnung">STOPP: Dieser Schritt erfordert Lehrerhilfe / Lehrerarbeit Bitte melde dich.</div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__001.webp" alt="Schritt 1"><p>Bild 1 (10_Spannungsregler_Lehrerarbeit__001.webp)</p></div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__002.webp" alt="Schritt 2"><p>Bild 2 (10_Spannungsregler_Lehrerarbeit__002.webp)</p></div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__003.webp" alt="Schritt 3"><p>Bild 3 (10_Spannungsregler_Lehrerarbeit__003.webp)</p></div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__004.webp" alt="Schritt 4"><p>Bild 4 (10_Spannungsregler_Lehrerarbeit__004.webp)</p></div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__005.webp" alt="Schritt 5"><p>Bild 5 (10_Spannungsregler_Lehrerarbeit__005.webp)</p></div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__006.webp" alt="Schritt 6"><p>Bild 6 (10_Spannungsregler_Lehrerarbeit__006.webp)</p></div> 
+<div class="schritt"><img src="10_Spannungsregler_Lehrerarbeit/10_Spannungsregler_Lehrerarbeit__007.webp" alt="Schritt 7"><p>Bild 7 (10_Spannungsregler_Lehrerarbeit__007.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap16"><div class="kapitel-kopf"><h2>11 Radiomodul Lehrerarbeit</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap16" onchange="statusWechseln('kap16',this)"> Erledigt</label></div> 
+<div class="warnung">STOPP: Dieser Schritt erfordert Lehrerhilfe / Lehrerarbeit Bitte melde dich.</div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__001.webp" alt="Schritt 1"><p>Bild 1 (11_Radiomodul_Lehrerarbeit__001.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__002.webp" alt="Schritt 2"><p>Bild 2 (11_Radiomodul_Lehrerarbeit__002.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__003.webp" alt="Schritt 3"><p>Bild 3 (11_Radiomodul_Lehrerarbeit__003.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__004.webp" alt="Schritt 4"><p>Bild 4 (11_Radiomodul_Lehrerarbeit__004.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__005.webp" alt="Schritt 5"><p>Bild 5 (11_Radiomodul_Lehrerarbeit__005.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__006.webp" alt="Schritt 6"><p>Bild 6 (11_Radiomodul_Lehrerarbeit__006.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__007.webp" alt="Schritt 7"><p>Bild 7 (11_Radiomodul_Lehrerarbeit__007.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__008.webp" alt="Schritt 8"><p>Bild 8 (11_Radiomodul_Lehrerarbeit__008.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__009.webp" alt="Schritt 9"><p>Bild 9 (11_Radiomodul_Lehrerarbeit__009.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__010.webp" alt="Schritt 10"><p>Bild 10 (11_Radiomodul_Lehrerarbeit__010.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__011.webp" alt="Schritt 11"><p>Bild 11 (11_Radiomodul_Lehrerarbeit__011.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__012.webp" alt="Schritt 12"><p>Bild 12 (11_Radiomodul_Lehrerarbeit__012.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__013.webp" alt="Schritt 13"><p>Bild 13 (11_Radiomodul_Lehrerarbeit__013.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__014.webp" alt="Schritt 14"><p>Bild 14 (11_Radiomodul_Lehrerarbeit__014.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__015.webp" alt="Schritt 15"><p>Bild 15 (11_Radiomodul_Lehrerarbeit__015.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__016.webp" alt="Schritt 16"><p>Bild 16 (11_Radiomodul_Lehrerarbeit__016.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__017.webp" alt="Schritt 17"><p>Bild 17 (11_Radiomodul_Lehrerarbeit__017.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__018.webp" alt="Schritt 18"><p>Bild 18 (11_Radiomodul_Lehrerarbeit__018.webp)</p></div> 
+<div class="schritt"><img src="11_Radiomodul_Lehrerarbeit/11_Radiomodul_Lehrerarbeit__019.webp" alt="Schritt 19"><p>Bild 19 (11_Radiomodul_Lehrerarbeit__019.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap17"><div class="kapitel-kopf"><h2>12 Siebensegmenttreiber Lehrerarbeit</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap17" onchange="statusWechseln('kap17',this)"> Erledigt</label></div> 
+<div class="warnung">STOPP: Dieser Schritt erfordert Lehrerhilfe / Lehrerarbeit Bitte melde dich.</div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__001.webp" alt="Schritt 1"><p>Bild 1 (12_Siebensegmenttreiber_Lehrerarbeit__001.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__002.webp" alt="Schritt 2"><p>Bild 2 (12_Siebensegmenttreiber_Lehrerarbeit__002.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__003.webp" alt="Schritt 3"><p>Bild 3 (12_Siebensegmenttreiber_Lehrerarbeit__003.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__004.webp" alt="Schritt 4"><p>Bild 4 (12_Siebensegmenttreiber_Lehrerarbeit__004.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__005.webp" alt="Schritt 5"><p>Bild 5 (12_Siebensegmenttreiber_Lehrerarbeit__005.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__006.webp" alt="Schritt 6"><p>Bild 6 (12_Siebensegmenttreiber_Lehrerarbeit__006.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__007.webp" alt="Schritt 7"><p>Bild 7 (12_Siebensegmenttreiber_Lehrerarbeit__007.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__008.webp" alt="Schritt 8"><p>Bild 8 (12_Siebensegmenttreiber_Lehrerarbeit__008.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__009.webp" alt="Schritt 9"><p>Bild 9 (12_Siebensegmenttreiber_Lehrerarbeit__009.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__010.webp" alt="Schritt 10"><p>Bild 10 (12_Siebensegmenttreiber_Lehrerarbeit__010.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__011.webp" alt="Schritt 11"><p>Bild 11 (12_Siebensegmenttreiber_Lehrerarbeit__011.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__012.webp" alt="Schritt 12"><p>Bild 12 (12_Siebensegmenttreiber_Lehrerarbeit__012.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__013.webp" alt="Schritt 13"><p>Bild 13 (12_Siebensegmenttreiber_Lehrerarbeit__013.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__014.webp" alt="Schritt 14"><p>Bild 14 (12_Siebensegmenttreiber_Lehrerarbeit__014.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__015.webp" alt="Schritt 15"><p>Bild 15 (12_Siebensegmenttreiber_Lehrerarbeit__015.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__016.webp" alt="Schritt 16"><p>Bild 16 (12_Siebensegmenttreiber_Lehrerarbeit__016.webp)</p></div> 
+<div class="schritt"><img src="12_Siebensegmenttreiber_Lehrerarbeit/12_Siebensegmenttreiber_Lehrerarbeit__017.webp" alt="Schritt 17"><p>Bild 17 (12_Siebensegmenttreiber_Lehrerarbeit__017.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap18"><div class="kapitel-kopf"><h2>13 Taster</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap18" onchange="statusWechseln('kap18',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__001.webp" alt="Schritt 1"><p>Bild 1 (13_Taster__001.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__002.webp" alt="Schritt 2"><p>Bild 2 (13_Taster__002.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__003.webp" alt="Schritt 3"><p>Bild 3 (13_Taster__003.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__004.webp" alt="Schritt 4"><p>Bild 4 (13_Taster__004.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__005.webp" alt="Schritt 5"><p>Bild 5 (13_Taster__005.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__006.webp" alt="Schritt 6"><p>Bild 6 (13_Taster__006.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__007.webp" alt="Schritt 7"><p>Bild 7 (13_Taster__007.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__008.webp" alt="Schritt 8"><p>Bild 8 (13_Taster__008.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__009.webp" alt="Schritt 9"><p>Bild 9 (13_Taster__009.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__010.webp" alt="Schritt 10"><p>Bild 10 (13_Taster__010.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__011.webp" alt="Schritt 11"><p>Bild 11 (13_Taster__011.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__012.webp" alt="Schritt 12"><p>Bild 12 (13_Taster__012.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__013.webp" alt="Schritt 13"><p>Bild 13 (13_Taster__013.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__014.webp" alt="Schritt 14"><p>Bild 14 (13_Taster__014.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__015.webp" alt="Schritt 15"><p>Bild 15 (13_Taster__015.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__016.webp" alt="Schritt 16"><p>Bild 16 (13_Taster__016.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__017.webp" alt="Schritt 17"><p>Bild 17 (13_Taster__017.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__018.webp" alt="Schritt 18"><p>Bild 18 (13_Taster__018.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__019.webp" alt="Schritt 19"><p>Bild 19 (13_Taster__019.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__020.webp" alt="Schritt 20"><p>Bild 20 (13_Taster__020.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__021.webp" alt="Schritt 21"><p>Bild 21 (13_Taster__021.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__022.webp" alt="Schritt 22"><p>Bild 22 (13_Taster__022.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__023.webp" alt="Schritt 23"><p>Bild 23 (13_Taster__023.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__024.webp" alt="Schritt 24"><p>Bild 24 (13_Taster__024.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__025.webp" alt="Schritt 25"><p>Bild 25 (13_Taster__025.webp)</p></div> 
+<div class="schritt"><img src="13_Taster/13_Taster__026.webp" alt="Schritt 26"><p>Bild 26 (13_Taster__026.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap19"><div class="kapitel-kopf"><h2>14 rote LED</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap19" onchange="statusWechseln('kap19',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="14_rote LED/14_rote LED__001.webp" alt="Schritt 1"><p>Bild 1 (14_rote LED__001.webp)</p></div> 
+<div class="schritt"><img src="14_rote LED/14_rote LED__002.webp" alt="Schritt 2"><p>Bild 2 (14_rote LED__002.webp)</p></div> 
+<div class="schritt"><img src="14_rote LED/14_rote LED__003.webp" alt="Schritt 3"><p>Bild 3 (14_rote LED__003.webp)</p></div> 
+<div class="schritt"><img src="14_rote LED/14_rote LED__004.webp" alt="Schritt 4"><p>Bild 4 (14_rote LED__004.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap20"><div class="kapitel-kopf"><h2>15 Lautsprecher</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap20" onchange="statusWechseln('kap20',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__001.webp" alt="Schritt 1"><p>Bild 1 (15_Lautsprecher__001.webp)</p></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__002.webp" alt="Schritt 2"><p>Bild 2 (15_Lautsprecher__002.webp)</p></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__003.webp" alt="Schritt 3"><p>Bild 3 (15_Lautsprecher__003.webp)</p></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__004.webp" alt="Schritt 4"><p>Bild 4 (15_Lautsprecher__004.webp)</p></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__005.webp" alt="Schritt 5"><p>Bild 5 (15_Lautsprecher__005.webp)</p></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__006.webp" alt="Schritt 6"><p>Bild 6 (15_Lautsprecher__006.webp)</p></div> 
+<div class="schritt"><img src="15_Lautsprecher/15_Lautsprecher__007.webp" alt="Schritt 7"><p>Bild 7 (15_Lautsprecher__007.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap21"><div class="kapitel-kopf"><h2>16 Batterieanschluss</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap21" onchange="statusWechseln('kap21',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="16_Batterieanschluss/16_Batterieanschluss__001.webp" alt="Schritt 1"><p>Bild 1 (16_Batterieanschluss__001.webp)</p></div> 
+<div class="schritt"><img src="16_Batterieanschluss/16_Batterieanschluss__002.webp" alt="Schritt 2"><p>Bild 2 (16_Batterieanschluss__002.webp)</p></div> 
+<div class="schritt"><img src="16_Batterieanschluss/16_Batterieanschluss__003.webp" alt="Schritt 3"><p>Bild 3 (16_Batterieanschluss__003.webp)</p></div> 
+<div class="schritt"><img src="16_Batterieanschluss/16_Batterieanschluss__004.webp" alt="Schritt 4"><p>Bild 4 (16_Batterieanschluss__004.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap22"><div class="kapitel-kopf"><h2>17 Test</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap22" onchange="statusWechseln('kap22',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="17_Test/17_Test_001.webp" alt="Schritt 1"><p>Bild 1 (17_Test_001.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap23"><div class="kapitel-kopf"><h2>18 Lautsprecher und Batteriemontage</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap23" onchange="statusWechseln('kap23',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="18_Lautsprecher und Batteriemontage/18_Lautsprecher und Batteriemontage__001.webp" alt="Schritt 1"><p>Bild 1 (18_Lautsprecher und Batteriemontage__001.webp)</p></div> 
+<div class="schritt"><img src="18_Lautsprecher und Batteriemontage/18_Lautsprecher und Batteriemontage__002.webp" alt="Schritt 2"><p>Bild 2 (18_Lautsprecher und Batteriemontage__002.webp)</p></div> 
+<div class="schritt"><img src="18_Lautsprecher und Batteriemontage/18_Lautsprecher und Batteriemontage__003.webp" alt="Schritt 3"><p>Bild 3 (18_Lautsprecher und Batteriemontage__003.webp)</p></div> 
+<div class="schritt"><img src="18_Lautsprecher und Batteriemontage/18_Lautsprecher und Batteriemontage__004.webp" alt="Schritt 4"><p>Bild 4 (18_Lautsprecher und Batteriemontage__004.webp)</p></div> 
+<div class="schritt"><img src="18_Lautsprecher und Batteriemontage/18_Lautsprecher und Batteriemontage__005.webp" alt="Schritt 5"><p>Bild 5 (18_Lautsprecher und Batteriemontage__005.webp)</p></div> 
+<div class="schritt"><img src="18_Lautsprecher und Batteriemontage/18_Lautsprecher und Batteriemontage__006.webp" alt="Schritt 6"><p>Bild 6 (18_Lautsprecher und Batteriemontage__006.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap24"><div class="kapitel-kopf"><h2>19 Antennenmontage</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap24" onchange="statusWechseln('kap24',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__001.webp" alt="Schritt 1"><p>Bild 1 (19_Antennenmontage__001.webp)</p></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__002.webp" alt="Schritt 2"><p>Bild 2 (19_Antennenmontage__002.webp)</p></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__003.webp" alt="Schritt 3"><p>Bild 3 (19_Antennenmontage__003.webp)</p></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__004.webp" alt="Schritt 4"><p>Bild 4 (19_Antennenmontage__004.webp)</p></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__005.webp" alt="Schritt 5"><p>Bild 5 (19_Antennenmontage__005.webp)</p></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__006.webp" alt="Schritt 6"><p>Bild 6 (19_Antennenmontage__006.webp)</p></div> 
+<div class="schritt"><img src="19_Antennenmontage/19_Antennenmontage__007.webp" alt="Schritt 7"><p>Bild 7 (19_Antennenmontage__007.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap25"><div class="kapitel-kopf"><h2>20 Gehaeusemontage</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap25" onchange="statusWechseln('kap25',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__001.webp" alt="Schritt 1"><p>Bild 1 (20_Gehaeusemontage__001.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__002.webp" alt="Schritt 2"><p>Bild 2 (20_Gehaeusemontage__002.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__003.webp" alt="Schritt 3"><p>Bild 3 (20_Gehaeusemontage__003.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__004.webp" alt="Schritt 4"><p>Bild 4 (20_Gehaeusemontage__004.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__005.webp" alt="Schritt 5"><p>Bild 5 (20_Gehaeusemontage__005.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__006.webp" alt="Schritt 6"><p>Bild 6 (20_Gehaeusemontage__006.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__007.webp" alt="Schritt 7"><p>Bild 7 (20_Gehaeusemontage__007.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__008.webp" alt="Schritt 8"><p>Bild 8 (20_Gehaeusemontage__008.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__009.webp" alt="Schritt 9"><p>Bild 9 (20_Gehaeusemontage__009.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__010.webp" alt="Schritt 10"><p>Bild 10 (20_Gehaeusemontage__010.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__011.webp" alt="Schritt 11"><p>Bild 11 (20_Gehaeusemontage__011.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__012.webp" alt="Schritt 12"><p>Bild 12 (20_Gehaeusemontage__012.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__013.webp" alt="Schritt 13"><p>Bild 13 (20_Gehaeusemontage__013.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__014.webp" alt="Schritt 14"><p>Bild 14 (20_Gehaeusemontage__014.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__015.webp" alt="Schritt 15"><p>Bild 15 (20_Gehaeusemontage__015.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__016.webp" alt="Schritt 16"><p>Bild 16 (20_Gehaeusemontage__016.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__017.webp" alt="Schritt 17"><p>Bild 17 (20_Gehaeusemontage__017.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__018.webp" alt="Schritt 18"><p>Bild 18 (20_Gehaeusemontage__018.webp)</p></div> 
+<div class="schritt"><img src="20_Gehaeusemontage/20_Gehaeusemontage__019.webp" alt="Schritt 19"><p>Bild 19 (20_Gehaeusemontage__019.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+<div class="kapitel" id="kap26"><div class="kapitel-kopf"><h2>21 Loetstation</h2><label class="check-label"><input type="checkbox" class="kap-check" data-kap="kap26" onchange="statusWechseln('kap26',this)"> Erledigt</label></div> 
+<div class="schritt"><img src="21_Loetstation/21_Loetstation__001.webp" alt="Schritt 1"><p>Bild 1 (21_Loetstation__001.webp)</p></div> 
+<div class="schritt"><img src="21_Loetstation/21_Loetstation__002.webp" alt="Schritt 2"><p>Bild 2 (21_Loetstation__002.webp)</p></div> 
+<div class="schritt"><img src="21_Loetstation/21_Loetstation__003.webp" alt="Schritt 3"><p>Bild 3 (21_Loetstation__003.webp)</p></div> 
+<div class="schritt"><img src="21_Loetstation/21_Loetstation__004.webp" alt="Schritt 4"><p>Bild 4 (21_Loetstation__004.webp)</p></div> 
+<div class="schritt"><img src="21_Loetstation/21_Loetstation__005.webp" alt="Schritt 5"><p>Bild 5 (21_Loetstation__005.webp)</p></div> 
+<a class="nach-oben" href="#top" onclick="document.getElementById('kapitelWahl').selectedIndex=0;">Nach oben &uarr;</a></div> 
+</div></body></html> 
