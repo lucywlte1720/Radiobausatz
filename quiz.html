@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio-Bausatz: Wissens-Check</title>
+<style>
+  :root {
+    --primary: #1e293b;
+    --accent: #2563eb;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ok-bg: #ecfdf5;
+    --ok-border: #10b981;
+    --ok-text: #065f46;
+    --err-bg: #fef2f2;
+    --err-border: #ef4444;
+    --err-text: #991b1b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: #1e293b;
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-bar h1 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .back-link {
+    color: #fff;
+    background: #334155;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .progress-wrap {
+    background: #cbd5e1;
+    border-radius: 999px;
+    height: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--accent);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin: 0 0 16px;
+    color: #0f172a;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: #1e293b;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #eff6ff;
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+    font-weight: bold;
+  }
+  .opt-btn.wrong {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .feedback {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .feedback.ok {
+    display: block;
+    background: var(--ok-bg);
+    border-left: 5px solid var(--ok-border);
+    color: var(--ok-text);
+  }
+  .feedback.err {
+    display: block;
+    background: var(--err-bg);
+    border-left: 5px solid var(--err-border);
+    color: var(--err-text);
+  }
+  .next-btn {
+    display: none;
+    width: 100%;
+    margin-top: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .result-box {
+    display: none;
+    text-align: center;
+  }
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #eff6ff;
+    border: 5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px auto 16px;
+  }
+  .restart-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>Radio-Bausatz: Wissens-Check</h1>
+  <a href="index.html" class="back-link">&larr; Anleitung</a>
+</div>
+
+<div class="container">
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <div class="card" id="quizCard">
+    <div class="q-meta" id="qMeta">Frage 1 von 10</div>
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox"></div>
+    <button type="button" class="next-btn" id="nextBtn" onclick="naechsteFrage()">N&auml;chste Frage &rarr;</button>
+  </div>
+
+  <div class="card result-box" id="resultCard">
+    <h2>Auswertung</h2>
+    <div class="score-circle" id="scoreCircle">0 / 10</div>
+    <p id="resultText" style="font-size:1.05rem; font-weight:bold;"></p>
+    <button type="button" class="restart-btn" onclick="startQuiz()">Quiz neu starten</button>
+    <a href="index.html" class="restart-btn" style="display:block; text-decoration:none; background:#2563eb; margin-top:10px;">Zur&uuml;ck zur Bauanleitung</a>
+  </div>
+</div>
+
+<script>
+const fragen = [
+  {
+    kat: "Arbeitsschutz",
+    frage: "Wo legst du den heissen Loetkolben (bis zu 400 Grad) in Arbeitspausen ab?",
+    optionen: [
+      "Direkt auf die feuerfeste Werkbank neben die Platine",
+      "Immer sicher in den vorgesehenen Loetkolbenstaender",
+      "Auf ein feuchtes Schwamm-Tuch"
+    ],
+    richtig: 1,
+    erklaerung: "Der heisse Loetkolben gehoert ausnahmslos in den Loetkolbenstaender, um Verbrennungen und Brandgefahr zu vermeiden."
+  },
+  {
+    kat: "Werkzeug & Sicherheit",
+    frage: "Worauf musst du beim Abknipsen von Drahtenden mit dem Seitenschneider achten?",
+    optionen: [
+      "Das Drahtende mit der freien Hand festhalten oder nach unten Richtung Tisch richten",
+      "Den Draht moeglichst weit oben an der Spitze abknipsen, damit er weit wegfliegt",
+      "Immer mit einem Schraubendreher gegenhalten"
+    ],
+    richtig: 0,
+    erklaerung: "Abgeknipste Drahtenden koennen wie Geschosse wegspringen und die Augen verletzen - deshalb immer festhalten oder nach unten richten."
+  },
+  {
+    kat: "Bauteile: Widerstaende",
+    frage: "Welche Aufgabe haben Widerstaende in unserem Radio-Bausatz?",
+    optionen: [
+      "Sie speichern den eingestellten Radiosender dauerhaft",
+      "Sie bremsen den elektrischen Strom und schuetzen Bauteile vor Ueberlastung",
+      "Sie wandeln elektrische Signale in hoerbare Musik um"
+    ],
+    richtig: 1,
+    erklaerung: "Widerstaende begrenzen den Stromfluss (wie eine Engstelle im Wasserschlauch), damit empfindliche Bauteile wie LEDs nicht durchbrennen."
+  },
+  {
+    kat: "Bauteile: IC-Sockel",
+    frage: "Warum loetet man zuerst einen IC-Sockel ein und steckt den Mikrochip (IC) erst spaeter hinein?",
+    optionen: [
+      "Weil der Chip sonst beim Loeten durch die Hitze zerstoert werden koennte",
+      "Weil der Chip ohne Sockel keinen Strom bekommt",
+      "Damit man den Chip waehrend des Radiohoerens herausnehmen kann"
+    ],
+    richtig: 0,
+    erklaerung: "Mikrochips sind extrem hitzeempfindlich. Der leere Sockel schuetzt den Chip vor der hohen Temperatur des Loetkolbens."
+  },
+  {
+    kat: "Polung: Elektrolytkondensator",
+    frage: "Woran erkennst du bei einem Elektrolytkondensator (Elko) den Minuspol (-)?",
+    optionen: [
+      "Am laengeren Anschlussbeinchen",
+      "Am kuerzeren Beinchen und dem hellen Streifen am Gehaeuse",
+      "Elkos haben keine Polung und koennen beliebig eingeloetet werden"
+    ],
+    richtig: 1,
+    erklaerung: "Bei Elkos ist das lange Beinchen Plus (+). Der Minuspol (-) hat das kuerzere Beinchen und einen markierten Streifen am Gehaeuse."
+  },
+  {
+    kat: "Bauteile: Kondensatoren",
+    frage: "Was ist der Unterschied zwischen einem Keramikkondensator (100 nF) und einem Elko (100 uF)?",
+    optionen: [
+      "Keramikkondensatoren haben keine Polung, Elkos muessen richtig herum eingeloetet werden",
+      "Keramikkondensatoren leuchten im Dunkeln",
+      "Elkos duerfen nicht eingeloetet, sondern nur geklebt werden"
+    ],
+    richtig: 0,
+    erklaerung: "Bipolare Keramikkondensatoren (100 nF) sind ungerichtet. Elektrolytkondensatoren (Elkos) hingegen sind gepolt."
+  },
+  {
+    kat: "Bauteile: Transistoren",
+    frage: "Welche Funktion uebernehmen Transistoren im Radio?",
+    optionen: [
+      "Sie dienen als elektronische Schalter und verstaerken schwache Tonsignale",
+      "Sie zeigen die Uhrzeit auf dem Display an",
+      "Sie ersetzen die Batterien bei Stromausfall"
+    ],
+    richtig: 0,
+    erklaerung: "Transistoren verstaerken die sehr schwachen Audiosignale so weit, dass sie den Lautsprecher antreiben koennen."
+  },
+  {
+    kat: "Polung: Leuchtdiode (LED)",
+    frage: "Wie wird die rote LED richtig herum auf der Platine eingeloetet?",
+    optionen: [
+      "Egal wie herum, Hauptsache beide Beinchen sind fest",
+      "Langes Beinchen = Plus (+), abgeflachte Seite am Gehaeuse = Minus (-)",
+      "Kurzes Beinchen = Plus (+), abgerundete Seite = Minus (-)"
+    ],
+    richtig: 1,
+    erklaerung: "Eine LED laesst Strom nur in einer Richtung durch: Langes Beinchen ist Plus (Anode), die abgeflachte Seite ist Minus (Kathode)."
+  },
+  {
+    kat: "Bauteile: Einstellwiderstand",
+    frage: "Was bewirkt das Drehen am Einstellwiderstand (Potentiometer)?",
+    optionen: [
+      "Man veraendert den Widerstandswert stufenlos (z. B. fuer die Lautstaerke)",
+      "Man schaltet das Radio komplett aus",
+      "Man laedt damit die Batterien wieder auf"
+    ],
+    richtig: 0,
+    erklaerung: "Ein Einstellwiderstand (Poti) ist ein regelbarer Widerstand, mit dem Werte wie die Lautstaerke stufenlos eingestellt werden."
+  },
+  {
+    kat: "Bauteile: Radiomodul & Anzeige",
+    frage: "Welches Bauteil empfaengt die UKW-Radiowellen und wandelt sie in ein Tonsignal um?",
+    optionen: [
+      "Die Siebensegmentanzeige",
+      "Das Radiomodul",
+      "Die Klinkenbuchse"
+    ],
+    richtig: 1,
+    erklaerung: "Das Radiomodul filtert das UKW-Signal der Antenne und wandelt es in Audio um; die Siebensegmentanzeige zeigt nur die Frequenz an."
+  }
+];
+
+let aktuell = 0;
+let punkte = 0;
+
+function startQuiz() {
+  aktuell = 0;
+  punkte = 0;
+  document.getElementById("resultCard").style.display = "none";
+  document.getElementById("quizCard").style.display = "block";
+  zeigeFrage();
+}
+
+function zeigeFrage() {
+  const f = fragen[aktuell];
+  document.getElementById("qMeta").textContent = "Frage " + (aktuell + 1) + " von " + fragen.length + " • " + f.kat;
+  document.getElementById("qText").textContent = f.frage;
+  document.getElementById("progressBar").style.width = ((aktuell / fragen.length) * 100) + "%";
+
+  const box = document.getElementById("optionsBox");
+  box.innerHTML = "";
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback";
+  fb.textContent = "";
+  document.getElementById("nextBtn").style.display = "none";
+
+  f.optionen.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+    btn.textContent = opt;
+    btn.onclick = () => pruefeAntwort(idx);
+    box.appendChild(btn);
+  });
+}
+
+function pruefeAntwort(wahl) {
+  const f = fragen[aktuell];
+  const buttons = document.querySelectorAll(".opt-btn");
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === f.richtig) b.classList.add("correct");
+    else if (idx === wahl) b.classList.add("wrong");
+  });
+
+  const fb = document.getElementById("feedbackBox");
+  if (wahl === f.richtig) {
+    punkte++;
+    fb.className = "feedback ok";
+    fb.innerHTML = "<strong>Richtig!</strong> " + f.erklaerung;
+  } else {
+    fb.className = "feedback err";
+    fb.innerHTML = "<strong>Nicht ganz.</strong> " + f.erklaerung;
+  }
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.style.display = "block";
+  nextBtn.textContent = (aktuell < fragen.length - 1) ? "Nächste Frage →" : "Ergebnis anzeigen";
+}
+
+function naechsteFrage() {
+  aktuell++;
+  if (aktuell < fragen.length) {
+    zeigeFrage();
+  } else {
+    zeigeErgebnis();
+  }
+}
+
+function zeigeErgebnis() {
+  document.getElementById("progressBar").style.width = "100%";
+  document.getElementById("quizCard").style.display = "none";
+  document.getElementById("resultCard").style.display = "block";
+  document.getElementById("scoreCircle").textContent = punkte + " / " + fragen.length;
+
+  let text = "";
+  if (punkte === fragen.length) {
+    text = "Perfekt! Du bist ein echter Elektronik-Profi und bestens vorbereitet.";
+  } else if (punkte >= 7) {
+    text = "Stark gemacht! Du kennst dich mit Sicherheit und Bauteilen schon richtig gut aus.";
+  } else {
+    text = "Guter Anfang! Schau dir die blauen Info-Kästen in der Bauanleitung noch einmal an und probiere es erneut.";
+  }
+  document.getElementById("resultText").textContent = text;
+}
+
+startQuiz();
+</script>
+</body>
+</html>
